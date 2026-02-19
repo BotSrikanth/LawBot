@@ -15,7 +15,7 @@ import ErrorAlert from "@/components/ErrorAlert";
 import { TriageResult as TriageResultType, RAGResponse, ReferralInfo } from "@/types";
 
 function DashboardContent() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [triageResult, setTriageResult] = useState<TriageResultType | null>(null);
@@ -59,6 +59,7 @@ function DashboardContent() {
                         category: triage.category,
                         documentContent: document?.content,
                         documentName: document?.name,
+                        language,
                     }),
                 });
                 const rag: RAGResponse = await ragRes.json();
@@ -73,7 +74,7 @@ function DashboardContent() {
                 setReferrals(refData.contacts || []);
             }
         } catch (err) {
-            setError(err instanceof Error ? err.message : "An unexpected error occurred.");
+            setError(err instanceof Error ? err.message : t.somethingWentWrong);
         }
         setIsLoading(false);
     };
@@ -100,7 +101,7 @@ function DashboardContent() {
                             {t.dashboard}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Describe your legal issue and get AI-powered guidance with cited Indian law provisions.
+                            {t.dashboardSubtitle}
                         </p>
                     </div>
 
@@ -132,12 +133,10 @@ function DashboardContent() {
                             {triageResult.category === "criminal" && (
                                 <div className="rounded-xl border-2 border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/30 p-6">
                                     <h3 className="text-lg font-bold text-red-800 dark:text-red-300 mb-2">
-                                        ⛔ Criminal Matter Detected
+                                        ⛔ {t.criminalMatterDetected}
                                     </h3>
                                     <p className="text-sm text-red-700 dark:text-red-400 mb-4">
-                                        We cannot provide guidance on criminal matters. Criminal law
-                                        requires professional legal representation. Please contact a
-                                        lawyer or your nearest Legal Aid office immediately.
+                                        {t.criminalMatterDescription}
                                     </p>
                                 </div>
                             )}
@@ -146,7 +145,7 @@ function DashboardContent() {
                             {ragResponse && (
                                 <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
                                     <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                                        <span className="text-lg">💡</span> Legal Information
+                                        <span className="text-lg">💡</span> {t.legalInformation}
                                     </h3>
                                     <div className="prose prose-sm dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                                         {ragResponse.answer}
@@ -192,7 +191,7 @@ function DashboardContent() {
                                 onClick={handleReset}
                                 className="w-full py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700 transition-colors"
                             >
-                                ← Ask Another Question
+                                {t.askAnotherQuestion}
                             </button>
                         </div>
                     )}

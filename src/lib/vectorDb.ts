@@ -47,12 +47,12 @@ let indexReady = false;
 let indexing: Promise<void> | null = null;
 let lastEntryCount = 0;  // track if legalData changed
 
-/** Tokenise text into lowercase stems for keyword matching */
+/** Tokenise text into lowercase stems for keyword matching (Unicode-aware) */
 function tokenise(text: string): Set<string> {
     return new Set(
         text
             .toLowerCase()
-            .replace(/[^a-z0-9\s₹]/g, " ")
+            .replace(/[^\p{L}\p{N}\s₹]/gu, " ")
             .split(/\s+/)
             .filter((w) => w.length > 2)
     );

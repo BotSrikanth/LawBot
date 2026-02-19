@@ -26,7 +26,7 @@ function SettingsContent() {
 
     const handlePurge = () => {
         autoPurge();
-        setPurgeMessage("✅ All session data has been purged successfully.");
+        setPurgeMessage(t.purgeSuccess);
         setTimeout(() => setPurgeMessage(""), 3000);
     };
 
@@ -50,7 +50,7 @@ function SettingsContent() {
                                         🌐 {t.language}
                                     </h3>
                                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        Choose your preferred language
+                                        {t.chooseLanguage}
                                     </p>
                                 </div>
                                 <div className="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
@@ -78,7 +78,7 @@ function SettingsContent() {
                                         🌙 {t.darkMode}
                                     </h3>
                                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        Toggle between light and dark themes
+                                        {t.toggleTheme}
                                     </p>
                                 </div>
                                 <button
@@ -97,17 +97,16 @@ function SettingsContent() {
                         {/* Data Privacy */}
                         <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
                             <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                                🔒 Data & Privacy
+                                🔒 {t.dataPrivacy}
                             </h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                                Your queries are processed locally and never permanently stored.
-                                Session data is automatically purged when you leave the application.
+                                {t.dataPrivacyDesc}
                             </p>
                             <button
                                 onClick={handlePurge}
                                 className="px-4 py-2 rounded-lg text-xs font-semibold bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-950/50 transition-colors"
                             >
-                                🗑️ Purge Session Data Now
+                                🗑️ {t.purgeSessionData}
                             </button>
                             {purgeMessage && (
                                 <p className="mt-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
@@ -119,14 +118,10 @@ function SettingsContent() {
                         {/* About */}
                         <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
                             <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                                ℹ️ About Law AI
+                                ℹ️ {t.aboutTitle}
                             </h3>
                             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                                Law AI is an AI-powered legal information navigator supporting UN SDG
-                                Goal 16: Peace, Justice & Strong Institutions. It helps citizens understand
-                                Indian laws, file consumer complaints, and access legal aid services. This
-                                application does not provide legal advice and does not replace professional
-                                legal counsel.
+                                {t.aboutDescription}
                             </p>
                         </div>
                     </div>

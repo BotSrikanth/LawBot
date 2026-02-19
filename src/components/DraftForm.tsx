@@ -46,7 +46,7 @@ export default function DraftForm() {
             setGeneratedText(data.text);
             track("draft_generated", { type: draftType });
         } catch {
-            setGeneratedText("Error generating draft. Please try again.");
+            setGeneratedText(t.errorGeneratingDraft);
         }
         setIsLoading(false);
     };
@@ -73,14 +73,14 @@ export default function DraftForm() {
     };
 
     const fields: { key: keyof DraftData; label: string; multiline?: boolean }[] = [
-        { key: "complainantName", label: "Your Name (Complainant)" },
-        { key: "complainantAddress", label: "Your Address" },
-        { key: "respondentName", label: "Opposite Party Name" },
-        { key: "respondentAddress", label: "Opposite Party Address" },
-        { key: "subject", label: "Subject / Title" },
-        { key: "facts", label: "Facts of the Case", multiline: true },
-        { key: "reliefSought", label: "Relief / Action Sought", multiline: true },
-        { key: "additionalDetails", label: "Additional Details (Optional)", multiline: true },
+        { key: "complainantName", label: t.yourName },
+        { key: "complainantAddress", label: t.yourAddress },
+        { key: "respondentName", label: t.oppositePartyName },
+        { key: "respondentAddress", label: t.oppositePartyAddress },
+        { key: "subject", label: t.subjectTitle },
+        { key: "facts", label: t.factsOfCase, multiline: true },
+        { key: "reliefSought", label: t.reliefSought, multiline: true },
+        { key: "additionalDetails", label: t.additionalDetails, multiline: true },
     ];
 
     return (
@@ -92,8 +92,8 @@ export default function DraftForm() {
                         key={type}
                         onClick={() => setDraftType(type)}
                         className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 border ${draftType === type
-                                ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white border-transparent shadow-lg"
-                                : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700"
+                            ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white border-transparent shadow-lg"
+                            : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700"
                             }`}
                     >
                         {type === "consumer_complaint" ? `📝 ${t.consumerComplaint}` : `📄 ${t.legalNotice}`}
@@ -128,7 +128,7 @@ export default function DraftForm() {
                 {/* Date field */}
                 <div>
                     <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
-                        Date
+                        {t.date}
                     </label>
                     <input
                         type="date"
@@ -145,7 +145,7 @@ export default function DraftForm() {
                 disabled={isLoading || !formData.complainantName || !formData.facts}
                 className="w-full py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-700 hover:to-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg hover:shadow-xl transition-all duration-200"
             >
-                {isLoading ? t.generating : `Generate ${draftType === "consumer_complaint" ? t.consumerComplaint : t.legalNotice}`}
+                {isLoading ? t.generating : `${t.generate} ${draftType === "consumer_complaint" ? t.consumerComplaint : t.legalNotice}`}
             </button>
 
             {isLoading && <LoadingSpinner message={t.generating} />}
@@ -155,7 +155,7 @@ export default function DraftForm() {
                 <div className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
                     <div className="px-5 py-3 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
                         <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                            📄 Generated Draft
+                            📄 {t.generatedDraft}
                         </h3>
                         <button
                             onClick={handleDownloadPdf}

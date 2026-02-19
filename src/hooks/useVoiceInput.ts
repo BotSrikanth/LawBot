@@ -1,5 +1,6 @@
 // ============================================================
 // useVoiceInput — Web Speech API hook for voice input
+// Supports multilingual recognition (English + Hindi).
 // ============================================================
 
 "use client";
@@ -10,7 +11,7 @@ interface UseVoiceInputReturn {
     isListening: boolean;
     transcript: string;
     isSupported: boolean;
-    startListening: () => void;
+    startListening: (lang?: string) => void;
     stopListening: () => void;
     resetTranscript: () => void;
 }
@@ -20,14 +21,14 @@ interface UseVoiceInputReturn {
 /**
  * Custom hook that wraps the Web Speech API (SpeechRecognition).
  * Provides start/stop/reset controls and a live transcript.
- * Uses `any` for the recognition instance since SpeechRecognition
- * types are not available in all TypeScript environments.
+ * Accepts an optional language code for multilingual recognition.
  */
 export function useVoiceInput(): UseVoiceInputReturn {
     const [isListening, setIsListening] = useState(false);
     const [transcript, setTranscript] = useState("");
     const [isSupported, setIsSupported] = useState(false);
     const recognitionRef = useRef<any>(null);
+    const SpeechRecognitionCtorRef = useRef<any>(null);
 
     useEffect(() => {
         // Check browser support — vendor-prefixed in some browsers
@@ -38,28 +39,7 @@ export function useVoiceInput(): UseVoiceInputReturn {
 
         if (SpeechRecognitionCtor) {
             setIsSupported(true);
-            const recognition = new SpeechRecognitionCtor();
-            recognition.continuous = false;
-            recognition.interimResults = true;
-            recognition.lang = "en-IN"; // Indian English
-
-            recognition.onresult = (event: any) => {
-                let finalTranscript = "";
-                for (let i = 0; i < event.results.length; i++) {
-                    finalTranscript += event.results[i][0].transcript;
-                }
-                setTranscript(finalTranscript);
-            };
-
-            recognition.onend = () => {
-                setIsListening(false);
-            };
-
-            recognition.onerror = () => {
-                setIsListening(false);
-            };
-
-            recognitionRef.current = recognition;
+            SpeechRecognitionCtorRef.current = SpeechRecognitionCtor;
         }
 
         return () => {
@@ -69,12 +49,44 @@ export function useVoiceInput(): UseVoiceInputReturn {
         };
     }, []);
 
-    const startListening = useCallback(() => {
-        if (recognitionRef.current && !isListening) {
-            setTranscript("");
-            recognitionRef.current.start();
-            setIsListening(true);
+    const startListening = useCallback((lang?: string) => {
+        if (!SpeechRecognitionCtorRef.current || isListening) return;
+
+        // Stop any existing recognition
+        if (recognitionRef.current) {
+            try { recognitionRef.current.stop(); } catch { /* ignore */ }
         }
+
+        const recognition = new SpeechRecognitionCtorRef.current();
+        recognition.continuous = false;
+        recognition.interimResults = true;
+
+        // Set language based on app language preference
+        // "hi-IN" for Hindi, "en-IN" for Indian English
+        const targetLang = lang === "hi" ? "hi-IN" : "en-IN";
+        recognition.lang = targetLang;
+        console.log("[Voice] Starting recognition in:", targetLang);
+
+        recognition.onresult = (event: any) => {
+            let finalTranscript = "";
+            for (let i = 0; i < event.results.length; i++) {
+                finalTranscript += event.results[i][0].transcript;
+            }
+            setTranscript(finalTranscript);
+        };
+
+        recognition.onend = () => {
+            setIsListening(false);
+        };
+
+        recognition.onerror = () => {
+            setIsListening(false);
+        };
+
+        recognitionRef.current = recognition;
+        setTranscript("");
+        recognition.start();
+        setIsListening(true);
     }, [isListening]);
 
     const stopListening = useCallback(() => {

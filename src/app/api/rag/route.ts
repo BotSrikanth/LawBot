@@ -9,11 +9,12 @@ import { logEvent } from "@/lib/analytics";
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json();
-        const { query, category, documentContent, documentName } = body as {
+        const { query, category, documentContent, documentName, language } = body as {
             query: string;
             category: string;
             documentContent?: string;
             documentName?: string;
+            language?: "en" | "hi";
         };
 
         if (!query || typeof query !== "string" || query.trim().length === 0) {
@@ -23,7 +24,13 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const result = await runRAG(query.trim(), category || "consumer", documentContent, documentName);
+        const result = await runRAG(
+            query.trim(),
+            category || "consumer",
+            documentContent,
+            documentName,
+            language || "en"
+        );
 
         // Log the RAG response event
         logEvent("rag_answered", {

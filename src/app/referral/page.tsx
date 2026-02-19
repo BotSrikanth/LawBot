@@ -45,9 +45,7 @@ function ReferralContent() {
                             🏛️ {t.referral}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Free legal aid is available to all eligible citizens through NALSA
-                            and State Legal Services Authorities. Contact them for
-                            professional legal assistance.
+                            {t.referralSubtitle}
                         </p>
                     </div>
 
@@ -57,13 +55,13 @@ function ReferralContent() {
                             <span className="text-3xl">📞</span>
                             <div>
                                 <h3 className="text-base font-bold text-sky-800 dark:text-sky-300">
-                                    NALSA Toll-Free Helpline
+                                    {t.nalsaHelplineTitle}
                                 </h3>
                                 <p className="text-2xl font-extrabold text-sky-700 dark:text-sky-400">
                                     15100
                                 </p>
                                 <p className="text-xs text-sky-600 dark:text-sky-500 mt-0.5">
-                                    Available 24/7 for free legal information and aid
+                                    {t.nalsaHelplineAvailability}
                                 </p>
                             </div>
                         </div>
@@ -76,17 +74,17 @@ function ReferralContent() {
                                 key={type}
                                 onClick={() => setFilterType(type)}
                                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 ${filterType === type
-                                        ? "bg-sky-600 text-white shadow-md"
-                                        : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700"
+                                    ? "bg-sky-600 text-white shadow-md"
+                                    : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700"
                                     }`}
                             >
-                                {type === "all" ? "All" : type}
+                                {type === "all" ? t.allFilter : type}
                             </button>
                         ))}
                     </div>
 
                     {/* Loading */}
-                    {isLoading && <LoadingSpinner message="Loading contacts…" />}
+                    {isLoading && <LoadingSpinner message={t.loadingContacts} />}
 
                     {/* Contacts grid */}
                     {!isLoading && (
@@ -99,7 +97,7 @@ function ReferralContent() {
 
                     {!isLoading && filteredContacts.length === 0 && (
                         <div className="text-center py-12 text-slate-400 dark:text-slate-500">
-                            No contacts found for this filter.
+                            {t.noContactsFound}
                         </div>
                     )}
                 </div>

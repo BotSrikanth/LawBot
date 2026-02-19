@@ -13,49 +13,26 @@ function LandingContent() {
   const { t } = useLanguage();
 
   const features = [
-    {
-      icon: "🔍",
-      title: "Understand Your Rights",
-      description:
-        "Get clear explanations of Indian laws — Consumer Protection Act, RTI, civil disputes, and more — in simple language.",
-    },
-    {
-      icon: "📋",
-      title: "Step-by-Step Guidance",
-      description:
-        "Follow easy procedural steps to file complaints, send legal notices, or approach the right authority.",
-    },
-    {
-      icon: "📝",
-      title: "Draft Generator",
-      description:
-        "Automatically generate consumer complaints and legal notices with editable templates and PDF export.",
-    },
-    {
-      icon: "🤖",
-      title: "AI-Powered Answers",
-      description:
-        "Retrieval-Augmented Generation provides cited, transparent answers with confidence scoring.",
-    },
-    {
-      icon: "🛡️",
-      title: "Safety First",
-      description:
-        "Criminal matters are immediately referred to legal professionals. Your data is never permanently stored.",
-    },
-    {
-      icon: "🌐",
-      title: "Multilingual & Accessible",
-      description:
-        "Support for English and Hindi, voice input, mobile-first design — justice should be accessible to everyone.",
-    },
+    { icon: "🔍", title: t.featureUnderstandTitle, description: t.featureUnderstandDesc },
+    { icon: "📋", title: t.featureStepsTitle, description: t.featureStepsDesc },
+    { icon: "📝", title: t.featureDraftTitle, description: t.featureDraftDesc },
+    { icon: "🤖", title: t.featureAiTitle, description: t.featureAiDesc },
+    { icon: "🛡️", title: t.featureSafetyTitle, description: t.featureSafetyDesc },
+    { icon: "🌐", title: t.featureMultilingualTitle, description: t.featureMultilingualDesc },
   ];
 
   const stats = [
-    { value: "87%", label: "Indians lack awareness of basic judicial laws" },
-    { value: "1800+", label: "District Legal Services Authorities" },
-    { value: "15100", label: "NALSA Helpline Number" },
-    { value: "Free", label: "Legal aid for eligible citizens" },
+    { value: "87%", label: t.statAwareness },
+    { value: "1800+", label: t.statDLSA },
+    { value: "15100", label: t.statHelpline },
+    { value: "Free", label: t.statFreeAid },
+  ];
+
+  const ethics = [
+    { icon: "⚖️", text: t.ethicsNoReplace },
+    { icon: "🚫", text: t.ethicsNoCriminal },
+    { icon: "🔒", text: t.ethicsNoStorage },
+    { icon: "🏛️", text: t.ethicsAlwaysRefer },
   ];
 
   return (
@@ -79,7 +56,7 @@ function LandingContent() {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 border border-sky-200 dark:border-sky-800 shadow-sm mb-8 animate-fade-in">
                 <span className="text-sm">🕊️</span>
                 <span className="text-xs font-semibold text-sky-700 dark:text-sky-400">
-                  Supporting UN SDG Goal 16 — Peace, Justice & Strong Institutions
+                  {t.sdgBadgeText}
                 </span>
               </div>
 
@@ -92,10 +69,7 @@ function LandingContent() {
               </h1>
 
               <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-2xl mx-auto animate-fade-in">
-                87% of people in India lack awareness of fundamental judicial
-                laws. Law AI bridges this gap with AI-powered legal
-                information — helping you understand your rights, file
-                complaints, and access justice.
+                {t.heroDescription}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in">
@@ -109,7 +83,7 @@ function LandingContent() {
                   href="/referral"
                   className="px-8 py-4 rounded-xl text-base font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-600 shadow-md hover:shadow-lg transition-all duration-200"
                 >
-                  🏛️ Free Legal Aid
+                  🏛️ {t.freeLegalAid}
                 </Link>
               </div>
             </div>
@@ -137,11 +111,10 @@ function LandingContent() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-14">
               <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-3">
-                How Law AI Helps You
+                {t.featureSectionTitle}
               </h2>
               <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-                A comprehensive AI legal navigator designed to empower every
-                citizen with knowledge of their rights.
+                {t.featureSectionSubtitle}
               </p>
             </div>
 
@@ -171,15 +144,10 @@ function LandingContent() {
         <section className="py-16 bg-slate-50 dark:bg-slate-950">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-8">
-              Our Ethical Commitment
+              {t.ethicsTitle}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {[
-                { icon: "⚖️", text: "We do NOT replace lawyers — this is informational support only" },
-                { icon: "🚫", text: "We NEVER provide criminal legal advice" },
-                { icon: "🔒", text: "Your data is NEVER permanently stored" },
-                { icon: "🏛️", text: "We ALWAYS provide referral links to legal aid services" },
-              ].map((item, i) => (
+              {ethics.map((item, i) => (
                 <div
                   key={i}
                   className="flex items-center gap-3 px-5 py-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-left"
@@ -198,17 +166,16 @@ function LandingContent() {
         <section className="py-20 bg-gradient-to-br from-sky-600 to-emerald-600">
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-3xl font-extrabold text-white mb-4">
-              Know Your Rights. Seek Justice.
+              {t.ctaTitle}
             </h2>
             <p className="text-sky-100 mb-8 text-lg">
-              Access to justice is a fundamental right. Let Law AI be your
-              first step towards understanding Indian law.
+              {t.ctaDescription}
             </p>
             <Link
               href="/dashboard"
               className="inline-block px-10 py-4 rounded-xl text-base font-bold text-sky-700 bg-white hover:bg-sky-50 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-[1.02]"
             >
-              Start Your Legal Query →
+              {t.ctaButton}
             </Link>
           </div>
         </section>

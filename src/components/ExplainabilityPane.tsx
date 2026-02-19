@@ -30,7 +30,7 @@ export default function ExplainabilityPane({
             <div className="px-5 py-3 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span className="text-lg">🔍</span>
-                    How this answer was generated
+                    {t.howGenerated}
                 </h3>
             </div>
 
@@ -44,7 +44,7 @@ export default function ExplainabilityPane({
                         </span>
                     </div>
                     <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                        <span className="text-xs text-slate-500">Citation Coverage:</span>
+                        <span className="text-xs text-slate-500">{t.citationCoverage}:</span>
                         <span className={`text-sm font-bold ${coverageColor}`}>
                             {data.citationCoverage}%
                         </span>
@@ -54,7 +54,7 @@ export default function ExplainabilityPane({
                 {/* Rationale */}
                 <div>
                     <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
-                        Rationale
+                        {t.rationale}
                     </h4>
                     <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                         {data.rationale}
@@ -65,7 +65,7 @@ export default function ExplainabilityPane({
                 {data.citations.length > 0 && (
                     <div>
                         <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
-                            Legal References
+                            {t.legalReferences}
                         </h4>
                         <div className="space-y-2">
                             {data.citations.map((c, i) => (

@@ -47,6 +47,7 @@ CRITICAL SAFETY RULES:
 9. Structure answers clearly with headings and bullet points.
 10. Always include a disclaimer that the response is informational and not legal advice.
 11. STRICT FORMATTING RULE: You must NEVER use asterisks (*) or double asterisks (**) anywhere in your response. No bold text, no italic text, no markdown formatting at all. Use ONLY plain text. Use dashes (-) for bullet points. Use CAPS for emphasis if needed. This rule is absolute and must not be violated under any circumstances.
+12. MULTILINGUAL SUPPORT: Detect the language of the user's query. If the query is in Hindi (or Hinglish), respond ENTIRELY in Hindi. If in English, respond in English. Always cite Indian law provisions in English with the Hindi explanation. For example: "भारतीय दंड संहिता (IPC) की धारा 420 के अनुसार...".
 
 -----------------------------------------------------
 LEGAL DOMAIN CLASSIFICATION FRAMEWORK
@@ -150,17 +151,29 @@ export interface LLMAnswerOptions {
 /**
  * Generate a natural-language legal answer using Cerebras.
  */
-export async function generateAnswer(options: LLMAnswerOptions): Promise<string> {
+export async function generateAnswer(
+    options: LLMAnswerOptions,
+    language: "en" | "hi" = "en"
+): Promise<string> {
     const { query, results, category, documentAnalysis } = options;
 
     if (category === "criminal") {
-        return "⛔ We cannot provide guidance on criminal matters. Criminal law requires professional legal representation. Please contact a lawyer or your nearest Legal Aid office immediately.";
+        return language === "hi"
+            ? "⛔ हम आपराधिक मामलों पर मार्गदर्शन प्रदान नहीं कर सकते। आपराधिक कानून में पेशेवर कानूनी प्रतिनिधित्व आवश्यक है। कृपया तुरंत किसी वकील या अपने निकटतम कानूनी सहायता कार्यालय से संपर्क करें।"
+            : "⛔ We cannot provide guidance on criminal matters. Criminal law requires professional legal representation. Please contact a lawyer or your nearest Legal Aid office immediately.";
     }
 
     const context = buildContext(results);
     let userPrompt = `CONTEXT (Retrieved Legal Provisions):\n${context}\n\nUSER QUERY: ${query}`;
     if (documentAnalysis) userPrompt += `\n\n${documentAnalysis}`;
-    userPrompt += `\n\nPlease provide a comprehensive, well-structured answer based on the context above. Cite specific Acts and Sections.`;
+
+    // Explicit language instruction
+    // Explicit language instruction
+    if (language === "hi") {
+        userPrompt += `\n\nCRITICAL INSTRUCTION: The user has selected HINDI language. You MUST reply ENTIRELY in Hindi using DEVANAGARI SCRIPT. Do NOT use Romanized Hindi (Hinglish). Translate any legal concepts into simple Hindi. Cite Acts/Sections in English but explain them in Hindi (Devanagari).`;
+    } else {
+        userPrompt += `\n\nINSTRUCTION: Provide a comprehensive answer in ENGLISH. However, if the USER QUERY is clearly in HINDI, you should reply in HINDI (using Devanagari script) to be helpful. Otherwise, keep the response in English.`;
+    }
 
     const client = getClient();
 

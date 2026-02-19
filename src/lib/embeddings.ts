@@ -29,13 +29,14 @@ function fnv1a(str: string): number {
 }
 
 /**
- * Tokenise text into lowercase n-grams (unigrams + bigrams)
- * for richer feature representation.
+ * Tokenise text into lowercase n-grams (unigrams + bigrams).
+ * Supports Latin, Devanagari (Hindi), and other Unicode scripts.
  */
 function tokenise(text: string): string[] {
     const words = text
         .toLowerCase()
-        .replace(/[^a-z0-9\s₹]/g, " ")
+        // Keep letters (any script), digits, spaces, and ₹
+        .replace(/[^\p{L}\p{N}\s₹]/gu, " ")
         .split(/\s+/)
         .filter((w) => w.length > 1);
 

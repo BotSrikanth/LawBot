@@ -149,7 +149,7 @@ async function extractFileText(file: File): Promise<string> {
 
 /** Text + voice + document upload query input */
 export default function QueryInput({ onSubmit, isLoading }: QueryInputProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const { track } = useAnalytics();
     const {
         isListening,
@@ -182,7 +182,7 @@ export default function QueryInput({ onSubmit, isLoading }: QueryInputProps) {
         if (isListening) {
             stopListening();
         } else {
-            startListening();
+            startListening(language);
             track("voice_input_used");
         }
     };
@@ -308,7 +308,7 @@ export default function QueryInput({ onSubmit, isLoading }: QueryInputProps) {
                                     }`}
                             >
                                 <span className="text-base">{isListening ? "🔴" : "🎤"}</span>
-                                {isListening ? "Listening…" : t.voiceInput}
+                                {isListening ? t.listening : t.voiceInput}
                             </button>
                         )}
 

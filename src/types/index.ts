@@ -131,6 +131,116 @@ export interface Translations {
     close: string;
     accept: string;
     consentMessage: string;
+    // Error & status
+    somethingWentWrong: string;
+    tryAgain: string;
+    // Triage categories
+    catConsumer: string;
+    catCivil: string;
+    catCriminal: string;
+    catOutOfScope: string;
+    catLabour: string;
+    catProperty: string;
+    catFamily: string;
+    catEducation: string;
+    catContract: string;
+    catCorporate: string;
+    catNuisance: string;
+    catGeneralCivil: string;
+    // Triage referral messages
+    criminalReferralMsg: string;
+    lowConfidenceReferralMsg: string;
+    // Explainability
+    howGenerated: string;
+    citationCoverage: string;
+    rationale: string;
+    legalReferences: string;
+    // Draft form
+    yourName: string;
+    yourAddress: string;
+    oppositePartyName: string;
+    oppositePartyAddress: string;
+    subjectTitle: string;
+    factsOfCase: string;
+    reliefSought: string;
+    additionalDetails: string;
+    date: string;
+    generate: string;
+    generatedDraft: string;
+    errorGeneratingDraft: string;
+    // Footer
+    quickLinks: string;
+    sdgGoal: string;
+    sdgTitle: string;
+    sdgSubtitle: string;
+    footerDisclaimer: string;
+    nalsaLink: string;
+    // Voice
+    listening: string;
+    tapToSpeak: string;
+    // Landing page
+    sdgBadgeText: string;
+    heroDescription: string;
+    freeLegalAid: string;
+    featureSectionTitle: string;
+    featureSectionSubtitle: string;
+    featureUnderstandTitle: string;
+    featureUnderstandDesc: string;
+    featureStepsTitle: string;
+    featureStepsDesc: string;
+    featureDraftTitle: string;
+    featureDraftDesc: string;
+    featureAiTitle: string;
+    featureAiDesc: string;
+    featureSafetyTitle: string;
+    featureSafetyDesc: string;
+    featureMultilingualTitle: string;
+    featureMultilingualDesc: string;
+    // Stats
+    statAwareness: string;
+    statDLSA: string;
+    statHelpline: string;
+    statFreeAid: string;
+    // Ethics
+    ethicsTitle: string;
+    ethicsNoReplace: string;
+    ethicsNoCriminal: string;
+    ethicsNoStorage: string;
+    ethicsAlwaysRefer: string;
+    // CTA
+    ctaTitle: string;
+    ctaDescription: string;
+    ctaButton: string;
+    // Dashboard
+    dashboardSubtitle: string;
+    criminalMatterDetected: string;
+    criminalMatterDescription: string;
+    legalInformation: string;
+    askAnotherQuestion: string;
+    // Referral page
+    referralSubtitle: string;
+    nalsaHelplineTitle: string;
+    nalsaHelplineAvailability: string;
+    allFilter: string;
+    loadingContacts: string;
+    noContactsFound: string;
+    // Settings
+    chooseLanguage: string;
+    toggleTheme: string;
+    dataPrivacy: string;
+    dataPrivacyDesc: string;
+    purgeSessionData: string;
+    purgeSuccess: string;
+    aboutTitle: string;
+    aboutDescription: string;
+    // Draft page
+    draftSubtitle: string;
+    draftImportantNotice: string;
+    important: string;
+    // Disclaimer modal
+    legalInfoNavigator: string;
+    disclaimerModalBody: string;
+    privacyNote: string;
 }
 
 /** A single legal knowledge entry used by the mock vector DB */

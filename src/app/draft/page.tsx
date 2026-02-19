@@ -23,18 +23,14 @@ function DraftContent() {
                             📝 {t.draftGenerator}
                         </h1>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                            Generate structured consumer complaints or legal notices. Fill in the
-                            details below and download a ready-to-use PDF document.
+                            {t.draftSubtitle}
                         </p>
                     </div>
 
                     {/* Important notice */}
                     <div className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
                         <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
-                            <strong>⚠️ Important:</strong> These templates are for informational purposes
-                            only. They serve as a starting point and should be reviewed by a legal
-                            professional before submission to any authority. Modify the content as per
-                            your specific case requirements.
+                            <strong>⚠️ {t.important}</strong> {t.draftImportantNotice}
                         </p>
                     </div>
 

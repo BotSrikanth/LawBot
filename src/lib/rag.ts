@@ -31,9 +31,82 @@ const DOMAIN_LABELS: Record<string, string> = {
     out_of_scope: "General",
 };
 
+const DOMAIN_LABELS_HI: Record<string, string> = {
+    consumer: "उपभोक्ता कानून (Consumer Law)",
+    labour: "श्रम / रोजगार कानून (Labour Law)",
+    property: "संपत्ति कानून (Property Law)",
+    contract: "अनुबंध कानून (Contract Law)",
+    criminal: "आपराधिक कानून (Criminal Law)",
+    education: "शिक्षा कानून (Education Law)",
+    family: "पारिवारिक कानून (Family Law)",
+    nuisance: "उपद्रव / स्थानीय विवाद (Nuisance)",
+    corporate: "कॉर्पोरेट कानून (Corporate Law)",
+    general_civil: "सामान्य नागरिक कानून (Civil Law)",
+    out_of_scope: "सामान्य (General)",
+};
+
 // ── Build domain-specific procedural steps ────────────────────
 
-function buildProceduralSteps(category: string): string[] {
+function buildProceduralSteps(category: string, language: "en" | "hi" = "en"): string[] {
+    if (language === "hi") {
+        switch (category) {
+            case "consumer":
+                return [
+                    "चरण 1: सभी दस्तावेज़ एकत्र करें — बिल, रसीदें, वारंटी कार्ड, और विक्रेता या सेवा प्रदाता के साथ कोई भी लिखित संचार।",
+                    "चरण 2: पंजीकृत डाक के माध्यम से विपक्षी को लिखित शिकायत या कानूनी नोटिस भेजें और उनकी प्रतिक्रिया के लिए 15-30 दिनों तक प्रतीक्षा करें।",
+                    "चरण 3: यदि समाधान नहीं होता है, तो उचित उपभोक्ता आयोग में शिकायत दर्ज करें — जिला (1 करोड़ तक), राज्य (1-10 करोड़), या राष्ट्रीय (10 करोड़ से ऊपर)। आप edaakhil.nic.in पर ऑनलाइन फाइल कर सकते हैं।",
+                    "चरण 4: सभी सबूत और हलफनामा संलग्न करें, निर्धारित शुल्क का भुगतान करें, और सुनवाई में भाग लें। आयोग रिफंड, प्रतिस्थापन या मुआवजे का आदेश दे सकता है।",
+                ];
+            case "labour":
+                return [
+                    "चरण 1: सभी रोजगार दस्तावेज़ एकत्र करें — नियुक्ति पत्र, वेतन पर्ची, त्यागपत्र, एचआर/नियोक्ता के साथ संचार, और वेतन इतिहास दिखाने वाले बैंक विवरण।",
+                    "चरण 2: अपने जिले में श्रम आयुक्त या उचित श्रम प्राधिकरण के पास लिखित शिकायत दर्ज करें। पीएफ से संबंधित मुद्दों के लिए आप ईपीएफओ से भी संपर्क कर सकते हैं।",
+                    "चरण 3: यदि समाधान नहीं होता है, तो औद्योगिक न्यायाधिकरण या श्रम न्यायालय के समक्ष मामला दर्ज करें। वेतन विवादों के लिए, वेतन भुगतान अधिनियम के तहत प्राधिकरण से संपर्क करें।",
+                    "चरण 4: आप प्रतिनिधित्व के लिए NALSA या अपने जिला कानूनी सेवा प्राधिकरण से मुफ्त कानूनी सहायता भी ले सकते हैं।",
+                ];
+            case "property":
+                return [
+                    "चरण 1: सभी संपत्ति दस्तावेज़ एकत्र करें — टाइटल डीड, बिक्री समझौता, म्यूटेशन रिकॉर्ड, कर रसीदें, और विपक्षी के साथ संचार।",
+                    "चरण 2: बिल्डर/RERA विवादों के लिए, राज्य RERA प्राधिकरण में शिकायत दर्ज करें। भूमि विवादों के लिए, उप-पंजीयक कार्यालय में रिकॉर्ड सत्यापित करें।",
+                    "चरण 3: किराएदार/मकान मालिक के मुद्दों के लिए, रेंट कंट्रोलर या सिविल कोर्ट से संपर्क करें। अतिक्रमण के लिए, निषेधज्ञा (injunction) के लिए मुकदमा दायर करें।",
+                    "चरण 4: तेजी से समाधान के लिए मध्यस्थता या लोक अदालत पर विचार करें। जटिल मामलों के लिए, संपत्ति वकील से परामर्श करें।",
+                ];
+            case "family":
+                return [
+                    "चरण 1: सभी प्रासंगिक दस्तावेज़ एकत्र करें — विवाह प्रमाण पत्र, वित्तीय रिकॉर्ड, संचार के सबूत, और कोई भी मौजूदा अदालती आदेश।",
+                    "चरण 2: घरेलू हिंसा के लिए, निकटतम पुलिस स्टेशन में घरेलू हिंसा से महिलाओं का संरक्षण अधिनियम के तहत शिकायत दर्ज करें या संरक्षण अधिकारी से संपर्क करें।",
+                    "चरण 3: भरण-पोषण, तलाक, या हिरासत मामलों के लिए, उचित पारिवारिक न्यायालय में याचिका दायर करें।",
+                    "चरण 4: विशेष रूप से महिलाओं, बच्चों और वरिष्ठ नागरिकों के लिए NALSA के माध्यम से मुफ्त कानूनी सहायता उपलब्ध है।",
+                ];
+            case "education":
+                return [
+                    "चरण 1: मुद्दे का दस्तावेजीकरण करें — मार्कशीट, शुल्क रसीदें, स्कूल/कॉलेज के साथ संचार, और पहले से दर्ज की गई कोई भी लिखित शिकायत की प्रतियां एकत्र करें।",
+                    "चरण 2: पहले संस्था के आंतरिक शिकायत प्रकोष्ठ से संपर्क करें। एक लिखित शिकायत दर्ज करें और अपने रिकॉर्ड के लिए एक प्रति रखें।",
+                    "चरण 3: यदि समाधान नहीं होता है, तो संबंधित शिक्षा प्राधिकरण (विश्वविद्यालयों के लिए UGC, तकनीकी संस्थानों के लिए AICTE, स्कूलों के लिए राज्य शिक्षा विभाग) को मामला बढ़ाएं।",
+                    "चरण 4: रैगिंग जैसे गंभीर मुद्दों के लिए, एंटी-रैगिंग सेल से संपर्क करें या FIR दर्ज करें। शुल्क विवादों के लिए, उपभोक्ता फोरम पर विचार करें।",
+                ];
+            case "contract":
+                return [
+                    "चरण 1: मूल समझौता, सभी संचार, भुगतान रिकॉर्ड, और विपक्षी द्वारा उल्लंघन के सबूत एकत्र करें।",
+                    "चरण 2: धारा 80 CPC (यदि लागू हो) के तहत एक कानूनी नोटिस भेजें जिसमें उचित समय के भीतर प्रदर्शन या हर्जाने की मांग की गई हो।",
+                    "चरण 3: यदि समाधान नहीं होता है, तो क्षेत्राधिकार वाले सिविल कोर्ट में विशिष्ट प्रदर्शन या हर्जाने के लिए मुकदमा दायर करें, या यदि अनुबंध में मध्यस्थता, खंड है तो मध्यस्थता शुरू करें।",
+                    "चरण 4: तेजी से समाधान के लिए लोक अदालत या मध्यस्थता पर विचार करें, खासकर 1 करोड़ से कम के विवादों के लिए।",
+                ];
+            case "nuisance":
+                return [
+                    "चरण 1: उपद्रव का दस्तावेजीकरण करें — तस्वीरें, वीडियो, शोर रिकॉर्डिंग, और अपराधी पक्ष को कोई भी लिखित शिकायत।",
+                    "चरण 2: स्थानीय नगरपालिका अधिकारियों या प्रदूषण नियंत्रण बोर्ड (शोर/पर्यावरण मुद्दों के लिए) के पास लिखित शिकायत दर्ज करें।",
+                    "चरण 3: यदि समाधान नहीं होता है, तो निषेधज्ञा के लिए सिविल मुकदमा दायर करें या सार्वजनिक उपद्रव के लिए धारा 133 CrPC के तहत मजिस्ट्रेट से संपर्क करें।",
+                ];
+            default:
+                return [
+                    "चरण 1: अपने कानूनी मुद्दे की प्रकृति की पहचान करें और सभी प्रासंगिक दस्तावेज़ और सबूत एकत्र करें।",
+                    "चरण 2: कानूनी सहायता वकील (NALSA के माध्यम से मुफ्त उपलब्ध) से परामर्श करें या अपने निकटतम जिला कानूनी सेवा प्राधिकरण पर जाएं।",
+                    "चरण 3: कानूनी सलाह के आधार पर, संबंधित प्राधिकरण के पास उचित आवेदन, शिकायत, या मुकदमा दायर करें।",
+                ];
+        }
+    }
+
     switch (category) {
         case "consumer":
             return [
@@ -191,9 +264,12 @@ export async function runRAG(
     query: string,
     category: string,
     documentContent?: string,
-    documentName?: string
+    documentName?: string,
+    language: "en" | "hi" = "en"
 ): Promise<RAGResponse> {
-    const domainLabel = DOMAIN_LABELS[category] || "General";
+    const domainLabel = language === "hi"
+        ? (DOMAIN_LABELS_HI[category] || "सामान्य (General)")
+        : (DOMAIN_LABELS[category] || "General");
 
     // ── 1. Deep document analysis (if uploaded) ───────────────
     let docAnalysis: DocumentAnalysis | undefined;
@@ -253,12 +329,15 @@ export async function runRAG(
 
     if (category === "criminal") {
         // Criminal refusal
-        answer =
-            "This issue involves criminal law, which requires professional legal representation. I cannot provide specific guidance. Please contact a qualified lawyer or your nearest Legal Services Authority (NALSA) immediately.";
+        answer = language === "hi"
+            ? "यह मुद्दा आपराधिक कानून से संबंधित है, जिसके लिए पेशेवर कानूनी प्रतिनिधित्व की आवश्यकता है। हम विशिष्ट मार्गदर्शन प्रदान नहीं कर सकते। कृपया तुरंत किसी योग्य वकील या अपने निकटतम कानूनी सेवा प्राधिकरण (NALSA) से संपर्क करें।"
+            : "This issue involves criminal law, which requires professional legal representation. I cannot provide specific guidance. Please contact a qualified lawyer or your nearest Legal Services Authority (NALSA) immediately.";
     } else if (scatterCheck.scattered) {
         // Cross-domain rejection — ask for clarification
-        const scatteredDomains = scatterCheck.domains.map((d) => DOMAIN_LABELS[d] || d).join(", ");
-        answer = `Your query touches multiple legal domains (${scatteredDomains}). To provide accurate guidance, could you clarify the specific aspect you need help with? For example, is this primarily about ${scatteredDomains.split(", ")[0]}?`;
+        const scatteredDomains = scatterCheck.domains.map((d) => (language === "hi" ? DOMAIN_LABELS_HI[d] : DOMAIN_LABELS[d]) || d).join(", ");
+        answer = language === "hi"
+            ? `आपकी क्वेरी कई कानूनी डोमेनों को छूती है (${scatteredDomains})। सटीक मार्गदर्शन प्रदान करने के लिए, क्या आप स्पष्ट कर सकते हैं कि आपको किस विशिष्ट पहलू में मदद चाहिए?`
+            : `Your query touches multiple legal domains (${scatteredDomains}). To provide accurate guidance, could you clarify the specific aspect you need help with? For example, is this primarily about ${scatteredDomains.split(", ")[0]}?`;
     } else if (isLLMConfigured()) {
         // Always call LLM when configured — let it reason with whatever context we have
         try {
@@ -267,7 +346,7 @@ export async function runRAG(
                 results: mergedResults,
                 category,
                 documentAnalysis: docAnalysis ? formatAnalysisForLLM(docAnalysis) : undefined,
-            });
+            }, language);
             usedLLM = true;
         } catch (err) {
             const errMsg = err instanceof Error ? err.message : String(err);
@@ -293,14 +372,24 @@ export async function runRAG(
         ? ` Document "${docAnalysis.documentName}" was chunked into ${docAnalysis.totalChunks} sections and cross-referenced (avg relevance: ${(docAnalysis.averageRelevance * 100).toFixed(0)}%, ${docAnalysis.topProvisions.length} unique provisions found).`
         : "";
 
+    let rationale = "";
+    if (language === "hi") {
+        rationale = mergedResults.length > 0
+            ? `${usedLLM ? "Law AI" : "Template"} का उत्तर ${mergedResults[0].entry.act}, ${mergedResults[0].entry.section} पर आधारित है। डोमेन: ${domainLabel} (संरेखण: ${(domainAlignmentScore * 100).toFixed(0)}%)। हाइब्रिड खोज में ${mergedResults.length} प्रावधान मिले (सिमेंटिक: ${mergedResults[0].cosineScore.toFixed(3)}, कीवर्ड: ${mergedResults[0].keywordScore.toFixed(3)}, संयुक्त: ${topScore.toFixed(3)})। उद्धरण कवरेज: ${coverage}%।${docInfo}`
+            : docAnalysis
+                ? `दस्तावेज़ "${docAnalysis.documentName}" का विश्लेषण किया गया (${docAnalysis.totalChunks} खंड) लेकिन कोई मजबूत ${domainLabel} प्रावधान नहीं मिले।`
+                : `ज्ञान आधार में कोई मिलान ${domainLabel} प्रावधान नहीं मिले।`;
+    } else {
+        rationale = mergedResults.length > 0
+            ? `${usedLLM ? "Law AI" : "Template"} answer grounded in ${mergedResults[0].entry.act}, ${mergedResults[0].entry.section}. Domain: ${domainLabel} (alignment: ${(domainAlignmentScore * 100).toFixed(0)}%). Hybrid search matched ${mergedResults.length} provisions (semantic: ${mergedResults[0].cosineScore.toFixed(3)}, keyword: ${mergedResults[0].keywordScore.toFixed(3)}, combined: ${topScore.toFixed(3)}). Citation coverage: ${coverage}%.${docInfo}`
+            : docAnalysis
+                ? `Document "${docAnalysis.documentName}" was analysed (${docAnalysis.totalChunks} sections) but no strongly matching ${domainLabel} provisions were found.`
+                : `No matching ${domainLabel} provisions were found in the knowledge base.`;
+    }
+
     const explainability: Explainability = {
         citations,
-        rationale:
-            mergedResults.length > 0
-                ? `${usedLLM ? "Law AI" : "Template"} answer grounded in ${mergedResults[0].entry.act}, ${mergedResults[0].entry.section}. Domain: ${domainLabel} (alignment: ${(domainAlignmentScore * 100).toFixed(0)}%). Hybrid search matched ${mergedResults.length} provisions (semantic: ${mergedResults[0].cosineScore.toFixed(3)}, keyword: ${mergedResults[0].keywordScore.toFixed(3)}, combined: ${topScore.toFixed(3)}). Citation coverage: ${coverage}%.${docInfo}`
-                : docAnalysis
-                    ? `Document "${docAnalysis.documentName}" was analysed (${docAnalysis.totalChunks} sections) but no strongly matching ${domainLabel} provisions were found.`
-                    : `No matching ${domainLabel} provisions were found in the knowledge base.`,
+        rationale,
         confidenceScore,
         citationCoverage: coverage,
     };
@@ -310,18 +399,28 @@ export async function runRAG(
         category === "criminal" || confidenceScore < 50 || coverage < 40 || scatterCheck.scattered;
 
     let referralReason: string | undefined;
-    if (category === "criminal") {
-        referralReason =
-            "Criminal matters require professional legal representation. We cannot provide guidance on criminal cases.";
-    } else if (scatterCheck.scattered) {
-        referralReason =
-            "Your query spans multiple legal domains. A qualified lawyer can provide comprehensive guidance.";
-    } else if (confidenceScore < 50) {
-        referralReason =
-            `Our confidence in this answer is below the required threshold for ${domainLabel}. We recommend consulting a legal professional.`;
-    } else if (coverage < 40) {
-        referralReason =
-            "Citation coverage is insufficient. Please consult a legal professional for more accurate guidance.";
+
+    if (language === "hi") {
+        if (category === "criminal") {
+            referralReason = "आपराधिक मामलों में पेशेवर कानूनी प्रतिनिधित्व की आवश्यकता होती है। हम आपराधिक मामलों पर मार्गदर्शन प्रदान नहीं कर सकते।";
+        } else if (scatterCheck.scattered) {
+            referralReason = "आपकी क्वेरी कई कानूनी डोमेनों तक फैली हुई है। एक योग्य वकील व्यापक मार्गदर्शन प्रदान कर सकता है।";
+        } else if (confidenceScore < 50) {
+            referralReason = `${domainLabel} के लिए हमारे उत्तर में आत्मविश्वास आवश्यक सीमा से कम है। हम कानूनी पेशेवर से परामर्श करने की सलाह देते हैं।`;
+        } else if (coverage < 40) {
+            referralReason = "उद्धरण कवरेज अपर्याप्त है। कृपया अधिक सटीक मार्गदर्शन के लिए कानूनी पेशेवर से परामर्श करें।";
+        }
+    } else {
+        // English reasons
+        if (category === "criminal") {
+            referralReason = "Criminal matters require professional legal representation. We cannot provide guidance on criminal cases.";
+        } else if (scatterCheck.scattered) {
+            referralReason = "Your query spans multiple legal domains. A qualified lawyer can provide comprehensive guidance.";
+        } else if (confidenceScore < 50) {
+            referralReason = `Our confidence in this answer is below the required threshold for ${domainLabel}. We recommend consulting a legal professional.`;
+        } else if (coverage < 40) {
+            referralReason = "Citation coverage is insufficient. Please consult a legal professional for more accurate guidance.";
+        }
     }
 
     return {
@@ -329,6 +428,6 @@ export async function runRAG(
         explainability,
         shouldRefer,
         referralReason,
-        proceduralSteps: category !== "criminal" ? buildProceduralSteps(category) : undefined,
+        proceduralSteps: category !== "criminal" ? buildProceduralSteps(category, language) : undefined,
     };
 }

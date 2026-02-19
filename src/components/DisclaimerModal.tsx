@@ -39,7 +39,7 @@ export default function DisclaimerModal() {
                             {t.appTitle}
                         </h2>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                            Legal Information Navigator
+                            {t.legalInfoNavigator}
                         </p>
                     </div>
                 </div>
@@ -50,17 +50,14 @@ export default function DisclaimerModal() {
                         {t.disclaimer}
                     </p>
                     <p className="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-                        This application does <strong>not</strong> replace professional
-                        legal counsel. It provides general legal information based on Indian
-                        law to help you understand your rights and options.
+                        {t.disclaimerModalBody}
                     </p>
                 </div>
 
                 {/* Privacy note */}
                 <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-3 mb-5">
                     <p className="text-xs text-emerald-800 dark:text-emerald-300">
-                        🔒 Your data is processed locally and auto-purged after the session.
-                        No permanent storage.
+                        {t.privacyNote}
                     </p>
                 </div>
 
