@@ -1,57 +1,98 @@
 // ============================================================
-// Embeddings — real neural text embeddings via Sentence-BERT.
-// Uses @xenova/transformers to run all-MiniLM-L6-v2 locally
-// in Node.js (ONNX runtime). Model is auto-downloaded &
-// cached on first call (~23 MB, takes ~10 s on cold start).
+// Embeddings — lightweight TF-IDF vectorizer for text similarity.
+//
+// Replaces the ONNX-based Sentence-BERT embeddings to ensure
+// compatibility with serverless environments (Vercel, etc.)
+// where native binaries and large model downloads aren't viable.
+//
+// Produces 512-dimensional TF-IDF vectors using hashed features.
+// While less sophisticated than neural embeddings, this approach:
+//   - Works in ALL environments (no native deps)
+//   - Zero cold-start time (no model download)
+//   - Pairs well with the keyword overlap scoring in vectorDb
 // ============================================================
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-let pipeline: any = null;     // the transformers.js pipeline() function
-let embedder: any = null;     // loaded model instance
-let loading: Promise<any> | null = null; // dedup concurrent init calls
+/** Dimensionality of the output vectors */
+const VECTOR_DIM = 512;
 
 /**
- * Lazily initialise the embedding pipeline.
- * Multiple callers that arrive before the model is ready
- * will all await the same promise (no double-loads).
+ * Simple hash function to map tokens to vector dimensions.
+ * Uses FNV-1a for fast, reasonable distribution.
  */
-async function getEmbedder() {
-    if (embedder) return embedder;
-
-    if (!loading) {
-        loading = (async () => {
-            // Dynamic import so Next.js doesn't try to bundle it client-side
-            const transformers = await import("@xenova/transformers");
-            pipeline = transformers.pipeline;
-
-            // Use the quantised (int8) variant for faster load
-            embedder = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
-                quantized: true,
-            });
-            return embedder;
-        })();
+function fnv1a(str: string): number {
+    let hash = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = (hash * 16777619) >>> 0;
     }
-    return loading;
+    return hash;
 }
 
 /**
- * Embed a single text string → 384-dimensional float array.
+ * Tokenise text into lowercase n-grams (unigrams + bigrams)
+ * for richer feature representation.
+ */
+function tokenise(text: string): string[] {
+    const words = text
+        .toLowerCase()
+        .replace(/[^a-z0-9\s₹]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length > 1);
+
+    const tokens: string[] = [...words];
+
+    // Add bigrams for phrase-level features
+    for (let i = 0; i < words.length - 1; i++) {
+        tokens.push(`${words[i]}_${words[i + 1]}`);
+    }
+
+    return tokens;
+}
+
+/**
+ * Build a TF-IDF-style hashed feature vector from text.
+ * Each token is hashed to a dimension; the value is the
+ * normalised term frequency.
+ */
+function buildVector(text: string): number[] {
+    const vec = new Float64Array(VECTOR_DIM);
+    const tokens = tokenise(text);
+
+    if (tokens.length === 0) return Array.from(vec);
+
+    // Count term frequencies per hashed dimension
+    for (const token of tokens) {
+        const dim = fnv1a(token) % VECTOR_DIM;
+        // Use signed hashing to reduce collisions
+        const sign = fnv1a(token + "_sign") % 2 === 0 ? 1 : -1;
+        vec[dim] += sign;
+    }
+
+    // L2 normalise
+    let norm = 0;
+    for (let i = 0; i < VECTOR_DIM; i++) {
+        norm += vec[i] * vec[i];
+    }
+    norm = Math.sqrt(norm);
+    if (norm > 0) {
+        for (let i = 0; i < VECTOR_DIM; i++) {
+            vec[i] /= norm;
+        }
+    }
+
+    return Array.from(vec);
+}
+
+/**
+ * Embed a single text string → 512-dimensional float array.
  */
 export async function embed(text: string): Promise<number[]> {
-    const model = await getEmbedder();
-    const output = await model(text, { pooling: "mean", normalize: true });
-    return Array.from(output.data as Float32Array);
+    return buildVector(text);
 }
 
 /**
- * Embed multiple texts in sequence (model is single-threaded ONNX,
- * so true batching has minimal benefit here).
+ * Embed multiple texts.
  */
 export async function embedBatch(texts: string[]): Promise<number[][]> {
-    const results: number[][] = [];
-    for (const t of texts) {
-        results.push(await embed(t));
-    }
-    return results;
+    return texts.map((t) => buildVector(t));
 }

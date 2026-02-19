@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@xenova/transformers", "onnxruntime-node"],
+  // No external packages needed — embeddings now use lightweight TF-IDF
 };
 
 export default nextConfig;
