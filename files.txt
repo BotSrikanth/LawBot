@@ -1,0 +1,103 @@
+Folder PATH listing for volume Windows-SSD
+Volume serial number is 20FB-A911
+C:.
+¦   .gitignore
+¦   eslint.config.mjs
+¦   files.txt
+¦   gemini_error.log
+¦   next.config.ts
+¦   package-lock.json
+¦   package.json
+¦   postcss.config.mjs
+¦   README.md
+¦   tsconfig.json
+¦   
++---public
+¦       file.svg
+¦       globe.svg
+¦       next.svg
+¦       pdf.worker.min.mjs
+¦       vercel.svg
+¦       window.svg
+¦       
++---scripts
+¦       add-domains.js
+¦       fix-civil.js
+¦       list-cerebras-models.js
+¦       test-cerebras-models.js
+¦       test-gemini.js
+¦       
++---src
+    +---app
+    ¦   ¦   favicon.ico
+    ¦   ¦   globals.css
+    ¦   ¦   layout.tsx
+    ¦   ¦   page.tsx
+    ¦   ¦   
+    ¦   +---api
+    ¦   ¦   +---draft
+    ¦   ¦   ¦       route.ts
+    ¦   ¦   ¦       
+    ¦   ¦   +---log
+    ¦   ¦   ¦       route.ts
+    ¦   ¦   ¦       
+    ¦   ¦   +---rag
+    ¦   ¦   ¦       route.ts
+    ¦   ¦   ¦       
+    ¦   ¦   +---referral
+    ¦   ¦   ¦       route.ts
+    ¦   ¦   ¦       
+    ¦   ¦   +---test
+    ¦   ¦   ¦       route.ts
+    ¦   ¦   ¦       
+    ¦   ¦   +---triage
+    ¦   ¦           route.ts
+    ¦   ¦           
+    ¦   +---dashboard
+    ¦   ¦       page.tsx
+    ¦   ¦       
+    ¦   +---draft
+    ¦   ¦       page.tsx
+    ¦   ¦       
+    ¦   +---referral
+    ¦   ¦       page.tsx
+    ¦   ¦       
+    ¦   +---settings
+    ¦           page.tsx
+    ¦           
+    +---components
+    ¦       DisclaimerBanner.tsx
+    ¦       DisclaimerModal.tsx
+    ¦       DraftForm.tsx
+    ¦       ErrorAlert.tsx
+    ¦       ExplainabilityPane.tsx
+    ¦       Footer.tsx
+    ¦       GuidanceSteps.tsx
+    ¦       LoadingSpinner.tsx
+    ¦       Navbar.tsx
+    ¦       QueryInput.tsx
+    ¦       ReferralCard.tsx
+    ¦       TriageResult.tsx
+    ¦       
+    +---hooks
+    ¦       useAnalytics.ts
+    ¦       useLanguage.ts
+    ¦       useVoiceInput.ts
+    ¦       
+    +---lib
+    ¦       analytics.ts
+    ¦       documentAnalyzer.ts
+    ¦       draft.ts
+    ¦       embeddings.ts
+    ¦       legalData.ts
+    ¦       llm.ts
+    ¦       privacy.ts
+    ¦       rag.ts
+    ¦       referral.ts
+    ¦       translations.ts
+    ¦       triage.ts
+    ¦       vectorDb.ts
+    ¦       
+    +---types
+            index.ts
+            
